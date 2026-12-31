@@ -14,11 +14,11 @@ requires-python = ">=3.10"
 dependencies = ["demoparser2>=0.42.2,<0.43", "zstandard>=0.22", "pandas>=2"]
 
 [project.urls]
-Homepage = "https://dor1zz.github.io/nextround-cs2-parser/"
-Issues = "https://github.com/Dor1zz/nextround-cs2-parser/issues"
-Repository = "https://github.com/Dor1zz/nextround-cs2-parser"
-Documentation = "https://github.com/Dor1zz/nextround-cs2-parser/blob/main/docs/faceit-demo-to-csv.md"
-Changelog = "https://github.com/Dor1zz/nextround-cs2-parser/releases"
+Homepage = "https://nextrounddev.github.io/nextround-cs2-parser/"
+Issues = "https://github.com/NextRoundDev/nextround-cs2-parser/issues"
+Repository = "https://github.com/NextRoundDev/nextround-cs2-parser"
+Documentation = "https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/docs/faceit-demo-to-csv.md"
+Changelog = "https://github.com/NextRoundDev/nextround-cs2-parser/releases"
 
 [project.scripts]
 nextround-cs2 = "nextround_cs2.__main__:main"

@@ -40,7 +40,7 @@ jobs:
           path: site
   deploy:
     needs: build
-    if: github.repository == 'Dor1zz/nextround-cs2-parser' && github.ref == 'refs/heads/main'
+    if: github.repository == 'NextRoundDev/nextround-cs2-parser' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

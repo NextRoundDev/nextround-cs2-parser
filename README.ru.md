@@ -1,12 +1,12 @@
 ![CS2 Demo Parser от NextRound Dev](docs/dev-preview.png)
 
-[English](README.md) · [Пример раунда](examples/quickstart.ipynb) · [Пример JSON](examples/match.json) · [Релизы](https://github.com/Dor1zz/nextround-cs2-parser/releases)
+[English](README.md) · [Пример раунда](examples/quickstart.ipynb) · [Пример JSON](examples/match.json) · [Релизы](https://github.com/NextRoundDev/nextround-cs2-parser/releases)
 
 # CS2 Demo Parser от NextRound Dev
 
-**NextRound Dev** объединяет открытые инструменты команды [NextRound](https://nextroundai.ru/) для разработчиков, которые работают с данными CS2.
+**[NextRound Dev](https://github.com/NextRoundDev)** объединяет открытые инструменты команды [NextRound](https://nextroundai.ru/) для разработчиков, которые работают с данными CS2.
 
-**[Открыть демку прямо в браузере ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Скачать Python-пакет](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
+**[Открыть демку прямо в браузере ↗](https://nextrounddev.github.io/nextround-cs2-parser/)** · [Скачать Python-пакет](https://github.com/NextRoundDev/nextround-cs2-parser/releases/latest)
 
 Попробуйте вымышленный раунд 2 на 2 или выберите свою запись. Сразу доступны таблица игроков, раунды, убийства, бомба и гранаты. Браузер обрабатывает файл локально и поддерживает `.dem`, `.dem.zst` и `.dem.gz` до 512 МиБ после распаковки. В браузере список игроков строится по событиям. Для полного состава, ZIP и больших файлов используйте Python.
 
@@ -14,7 +14,7 @@
 
 Локально разбирает демозаписи Counter-Strike 2 и экспортирует раунды и игровые события в JSON или CSV. Поддерживает Python 3.10 и новее. Обработка выполняется на компьютере, аккаунт и API-ключ не нужны.
 
-[![Tests](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml)
+[![Tests](https://github.com/NextRoundDev/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/NextRoundDev/nextround-cs2-parser/actions/workflows/tests.yml)
 
 Спасибо [LaihoE](https://github.com/LaihoE) и участникам [demoparser2](https://github.com/LaihoE/demoparser). Их библиотека декодирует демозапись CS2 и извлекает игровые события. Наш парсер добавляет чтение архивов, группировку событий по раундам и экспорт результатов в JSON и CSV.
 
@@ -27,7 +27,7 @@
 Установите Python 3.10 или новее. Нужна платформа, для которой доступна сборка [demoparser2](https://pypi.org/project/demoparser2/#files).
 
 ```sh
-python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
+python -m pip install https://github.com/NextRoundDev/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
 ```
 
 ## Быстрый запуск

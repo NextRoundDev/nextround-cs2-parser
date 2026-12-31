@@ -15,7 +15,7 @@ before running the script. It does not alter the project's declared dependencies
 or package version.
 
 ```sh
-git clone https://github.com/Dor1zz/nextround-cs2-parser.git
+git clone https://github.com/NextRoundDev/nextround-cs2-parser.git
 cd nextround-cs2-parser
 python -m pip install . "maturin>=1,<2"
 python tools/build_upstream_decoder.py

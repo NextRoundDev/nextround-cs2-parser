@@ -1,13 +1,13 @@
 ![CS2 Demo Parser by NextRound Dev](docs/dev-preview.png)
 
-[![Tests](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml)
-[**Русский**](README.ru.md) · [Example round](examples/quickstart.ipynb) · [Sample JSON](examples/match.json) · [Releases](https://github.com/Dor1zz/nextround-cs2-parser/releases)
+[![Tests](https://github.com/NextRoundDev/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/NextRoundDev/nextround-cs2-parser/actions/workflows/tests.yml)
+[**Русский**](README.ru.md) · [Example round](examples/quickstart.ipynb) · [Sample JSON](examples/match.json) · [Releases](https://github.com/NextRoundDev/nextround-cs2-parser/releases)
 
 # CS2 Demo Parser by NextRound Dev
 
-**NextRound Dev** is where the [NextRound](https://nextroundai.ru/) team shares open-source tools for developers working with CS2 data.
+**[NextRound Dev](https://github.com/NextRoundDev)** is where the [NextRound](https://nextroundai.ru/) team shares open-source tools for developers working with CS2 data.
 
-**[Open a demo in your browser ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Download the Python package](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
+**[Open a demo in your browser ↗](https://nextrounddev.github.io/nextround-cs2-parser/)** · [Download the Python package](https://github.com/NextRoundDev/nextround-cs2-parser/releases/latest)
 
 Try a fictional 2v2 or open your own `.dem`, `.dem.zst` or `.dem.gz`. See the scoreboard, rounds, kills, bomb events and grenades. Browser processing stays on your device and supports up to 512 MiB unpacked. Players are identified from recorded events. For the full roster, ZIP or larger files, use Python.
 
@@ -24,10 +24,10 @@ aligns events with completed rounds and exports the results.
 ## Try it
 
 Use Python 3.10 or later on a platform with a [demoparser2 wheel](https://pypi.org/project/demoparser2/#files).
-Install the [v0.2.0 wheel](https://github.com/Dor1zz/nextround-cs2-parser/releases/tag/v0.2.0) directly with pip.
+Install the [v0.2.0 wheel](https://github.com/NextRoundDev/nextround-cs2-parser/releases/tag/v0.2.0) directly with pip.
 
 ```sh
-python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
+python -m pip install https://github.com/NextRoundDev/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
 nextround-cs2 match.dem.zst --json match.json --csv tables
 ```
 
