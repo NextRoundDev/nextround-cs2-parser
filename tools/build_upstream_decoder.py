@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 
 
@@ -22,9 +23,10 @@ def run(*command: str, cwd: Path | None = None) -> None:
 def pin_local_version(path: Path, *, lockfile: bool) -> None:
     text = path.read_text(encoding="utf-8")
     if lockfile:
+        # At this revision the manifest says 0.42.2 but Cargo.lock still says 0.42.0.
         pattern = (
             r'(\[\[package\]\]\nname = "demoparser2"\nversion = )'
-            + re.escape(f'"{BASE_VERSION}"')
+            + re.escape('"0.42.0"')
         )
     else:
         pattern = (
@@ -57,6 +59,24 @@ def main() -> None:
         python_project = source / "src" / "python"
         pin_local_version(python_project / "Cargo.toml", lockfile=False)
         pin_local_version(python_project / "Cargo.lock", lockfile=True)
+
+        # Let Cargo prune stale dependency edges, including the removed bit reader.
+        # A lockfile refresh must never silently upgrade a registry dependency.
+        lockfile = python_project / "Cargo.lock"
+
+        def packages() -> set[tuple[str, str, str]]:
+            entries = tomllib.loads(lockfile.read_text(encoding="utf-8"))["package"]
+            return {(p["name"], p["version"], p["checksum"]) for p in entries if "checksum" in p}
+
+        pinned = packages()
+        subprocess.run(
+            ["cargo", "metadata", "--format-version", "1"],
+            cwd=python_project,
+            stdout=subprocess.DEVNULL,
+            check=True,
+        )
+        if not packages() <= pinned:
+            raise RuntimeError("Cargo resolved a dependency outside the pinned upstream lockfile")
 
         # The pinned checkout already contains generated protocol bindings.
         # Avoid the upstream build scripts' clone of mutable GameTracking-CS2.
