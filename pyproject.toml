@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nextround-cs2-parser"
+version = "0.1.0"
+description = "Turn local CS2 demos and compressed archives into round-by-round JSON and CSV."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["demoparser2>=0.42.2,<0.43", "zstandard>=0.22", "pandas>=2"]
+
+[project.urls]
+Repository = "https://github.com/Dor1zz/nextround-cs2-parser"
+
+[project.scripts]
+nextround-cs2 = "nextround_cs2.__main__:main"
+
+[tool.setuptools]
+packages = ["nextround_cs2"]
+package-dir = {"" = "src"}
