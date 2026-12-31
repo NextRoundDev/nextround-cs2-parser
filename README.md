@@ -13,6 +13,8 @@ Everything runs locally, without an account, API key or upload.
 Their Rust decoder reads the demo and extracts game events. NextRound handles the archives,
 aligns events with completed rounds and exports the results.
 
+[Try the newer upstream decoder](docs/upstream.md) for an optional source build pinned to a specific revision. The standard install below uses a published wheel and needs no Rust compiler.
+
 ## Try it
 
 Use Python 3.10 or later on a platform with a [demoparser2 wheel](https://pypi.org/project/demoparser2/#files).

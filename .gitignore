@@ -16,3 +16,6 @@ __pycache__/
 !/docs/cover.png
 !/examples/quickstart.ipynb
 !/examples/match.json
+!/tools/build_upstream_decoder.py
+!/.github/workflows/upstream.yml
+!/docs/upstream.md

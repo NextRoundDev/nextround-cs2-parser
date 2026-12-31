@@ -10,6 +10,8 @@
 
 Спасибо [LaihoE](https://github.com/LaihoE) и участникам [demoparser2](https://github.com/LaihoE/demoparser). Их библиотека декодирует демозапись CS2 и извлекает игровые события. NextRound CS2 Demo Parser добавляет чтение архивов, группировку событий по раундам и экспорт результатов в JSON и CSV.
 
+[Как собрать свежий декодер LaihoE из исходников](docs/upstream.md). Это дополнительный вариант для Python 3.11. Для обычной установки Rust не требуется.
+
 ## Установка
 
 Установите Python 3.10 или новее. Нужна платформа, для которой доступна сборка [demoparser2](https://pypi.org/project/demoparser2/#files).
