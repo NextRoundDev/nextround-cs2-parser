@@ -5,7 +5,7 @@
 
 # CS2 Demo Parser by NextRound Dev
 
-**NextRound Dev** is where the NextRound team shares open-source tools for developers working with CS2 data.
+**NextRound Dev** is where the [NextRound](https://nextroundai.ru/) team shares open-source tools for developers working with CS2 data.
 
 **[Open a demo in your browser ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Download the Python package](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
 

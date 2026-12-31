@@ -35,6 +35,8 @@ __pycache__/
 !/site/app.js
 !/site/worker.js
 !/site/radar.svg
+!/site/nextround.png
+!/site/icon.png
 !/site/sitemap.xml
 !/.github/workflows/publish.yml
 !/MANIFEST.in

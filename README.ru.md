@@ -4,7 +4,7 @@
 
 # CS2 Demo Parser от NextRound Dev
 
-**NextRound Dev** объединяет открытые инструменты команды NextRound для разработчиков, которые работают с данными CS2.
+**NextRound Dev** объединяет открытые инструменты команды [NextRound](https://nextroundai.ru/) для разработчиков, которые работают с данными CS2.
 
 **[Открыть демку прямо в браузере ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Скачать Python-пакет](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
 
