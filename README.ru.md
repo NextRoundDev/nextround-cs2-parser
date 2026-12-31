@@ -1,8 +1,10 @@
-![NextRound CS2 Demo Parser](docs/cover.png)
+![CS2 Demo Parser от NextRound Dev](docs/dev-preview.png)
 
 [English](README.md) · [Пример раунда](examples/quickstart.ipynb) · [Пример JSON](examples/match.json) · [Релизы](https://github.com/Dor1zz/nextround-cs2-parser/releases)
 
-# NextRound CS2 Demo Parser
+# CS2 Demo Parser от NextRound Dev
+
+**NextRound Dev** объединяет открытые инструменты команды NextRound для разработчиков, которые работают с данными CS2.
 
 **[Открыть демку прямо в браузере ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Скачать Python-пакет](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
 
@@ -14,7 +16,7 @@
 
 [![Tests](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml)
 
-Спасибо [LaihoE](https://github.com/LaihoE) и участникам [demoparser2](https://github.com/LaihoE/demoparser). Их библиотека декодирует демозапись CS2 и извлекает игровые события. NextRound CS2 Demo Parser добавляет чтение архивов, группировку событий по раундам и экспорт результатов в JSON и CSV.
+Спасибо [LaihoE](https://github.com/LaihoE) и участникам [demoparser2](https://github.com/LaihoE/demoparser). Их библиотека декодирует демозапись CS2 и извлекает игровые события. Наш парсер добавляет чтение архивов, группировку событий по раундам и экспорт результатов в JSON и CSV.
 
 [Как собрать свежий декодер LaihoE из исходников](docs/upstream.md). Это дополнительный вариант для Python 3.11. Для обычной установки Rust не требуется.
 

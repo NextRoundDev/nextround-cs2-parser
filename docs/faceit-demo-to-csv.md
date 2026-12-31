@@ -58,4 +58,4 @@ This counts recorded deaths by weapon, including world deaths and suicides. An e
 
 The parser needs a round start and a result. A recording that stops halfway through the final round may omit it. If a round restarts, only its last attempt is included. See [input rules and limitations](../README.md) for details.
 
-[NextRound CS2 Demo Parser](../README.md) uses [LaihoE’s demoparser2](https://github.com/LaihoE/demoparser) to decode CS2 events.
+[CS2 Demo Parser by NextRound Dev](../README.md) uses [LaihoE’s demoparser2](https://github.com/LaihoE/demoparser) to decode CS2 events.

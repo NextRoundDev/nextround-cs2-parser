@@ -1,9 +1,11 @@
-![NextRound CS2 Demo Parser](docs/cover.png)
+![CS2 Demo Parser by NextRound Dev](docs/dev-preview.png)
 
 [![Tests](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml)
 [**Русский**](README.ru.md) · [Example round](examples/quickstart.ipynb) · [Sample JSON](examples/match.json) · [Releases](https://github.com/Dor1zz/nextround-cs2-parser/releases)
 
-# NextRound CS2 Demo Parser
+# CS2 Demo Parser by NextRound Dev
+
+**NextRound Dev** is where the NextRound team shares open-source tools for developers working with CS2 data.
 
 **[Open a demo in your browser ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Download the Python package](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
 
@@ -12,7 +14,7 @@ Try a fictional 2v2 or open your own `.dem`, `.dem.zst` or `.dem.gz`. See the sc
 If the parser helped you, star the repository to find it again.
 
 **Built on [demoparser2](https://github.com/LaihoE/demoparser) by [LaihoE](https://github.com/LaihoE) and contributors.**
-Their Rust decoder reads the demo and extracts game events. NextRound handles the archives,
+Their Rust decoder reads the demo and extracts game events. Our parser handles the archives,
 aligns events with completed rounds and exports the results.
 
 [Try the newer upstream decoder](docs/upstream.md) for an optional source build pinned to a specific revision. The standard install below uses a published wheel and needs no Rust compiler.
@@ -124,4 +126,4 @@ expected outcome and a minimal anonymized example. Please keep private replays o
 - [python-zstandard](https://github.com/indygreg/python-zstandard) decompresses Zstandard streams.
 - [pandas](https://github.com/pandas-dev/pandas) provides the tabular data structures used for event processing.
 
-The [MIT license](LICENSE) covers the NextRound package. Dependencies retain their own licenses.
+The [MIT license](LICENSE) covers the NextRound Dev parser. Dependencies retain their own licenses.

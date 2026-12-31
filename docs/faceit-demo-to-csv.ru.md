@@ -45,4 +45,4 @@ python examples/post_plant.py match.json
 
 Для разбора нужны начало и результат раунда. Если запись оборвалась, последний раунд может не попасть в выгрузку. При рестарте сохраняется последняя попытка. Подробнее о форматах и ограничениях рассказывает [руководство](../README.ru.md).
 
-За чтение событий CS2 отвечает [demoparser2 от LaihoE](https://github.com/LaihoE/demoparser).
+За чтение событий CS2 отвечает [demoparser2 от LaihoE](https://github.com/LaihoE/demoparser). Пакет CS2 Demo Parser от NextRound Dev группирует события по раундам и экспортирует таблицы.
