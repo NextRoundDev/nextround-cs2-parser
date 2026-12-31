@@ -1,27 +1,45 @@
-# NextRound CS2 Demo Parser
+![NextRound CS2 Demo Parser](docs/cover.png)
 
 [![Tests](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml)
+[**Русский**](README.ru.md) · [Example round](examples/quickstart.ipynb) · [Sample JSON](examples/match.json) · [Releases](https://github.com/Dor1zz/nextround-cs2-parser/releases)
 
-Read a Counter-Strike 2 match from a local replay. Get completed rounds, player deaths,
-bomb events and grenade detonations in Python, JSON or CSV. A single command handles
-raw demos and compressed downloads. Parsing runs locally and needs no account or API key.
+# NextRound CS2 Demo Parser
 
-## Install
+Turn a Counter-Strike 2 replay into **one JSON file or five CSV tables**.
+Read a compressed FACEIT demo directly from Python or the command line.
+Everything runs locally, without an account, API key or upload.
+
+**Built on [demoparser2](https://github.com/LaihoE/demoparser) by [LaihoE](https://github.com/LaihoE) and contributors.**
+Their Rust decoder reads the demo and extracts game events. NextRound handles the archives,
+aligns events with completed rounds and exports the results.
+
+## Try it
 
 Use Python 3.10 or later on a platform with a [demoparser2 wheel](https://pypi.org/project/demoparser2/#files).
+Install the [v0.1.0 wheel](https://github.com/Dor1zz/nextround-cs2-parser/releases/tag/v0.1.0) directly with pip.
 
 ```sh
-python -m pip install "git+https://github.com/Dor1zz/nextround-cs2-parser.git@v0.1.0"
-```
-
-## Read a match
-
-```sh
+python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.1.0/nextround_cs2_parser-0.1.0-py3-none-any.whl
 nextround-cs2 match.dem.zst --json match.json --csv tables
 ```
 
-Omit both output flags for a one-line summary. The same command works via
-`python -m nextround_cs2`. Choose fresh output paths to avoid replacing previous exports.
+Omit both output flags for a one-line summary. You can also run
+`python -m nextround_cs2`. Use fresh output paths to avoid replacing previous exports.
+
+## What happened after the plant?
+
+In this fictional 2v2, Finch throws a smoke, wins the last duel and defuses.
+[Follow the round in Python](examples/quickstart.ipynb) or [inspect the JSON](examples/match.json).
+Both examples are readable on GitHub without installing anything.
+
+| Tick | Event | Player |
+| ---: | --- | --- |
+| 3,648 | Bomb planted | Echo |
+| 4,160 | Smoke detonates | Finch |
+| 4,576 | M4A1 kill | Finch → Echo |
+| 5,184 | Bomb defused | Finch |
+
+## Parse your own demo in Python
 
 ```python
 from nextround_cs2 import parse_demo
@@ -82,6 +100,8 @@ expected outcome and a minimal anonymized example. Please keep private replays o
 
 ## Credits and license
 
-[demoparser2](https://github.com/LaihoE/demoparser) by LaihoE and contributors decodes
-the game stream. This package adds archive handling, round alignment, event selection
-and export. [MIT](LICENSE) covers this package. Dependencies retain their own licenses.
+- [LaihoE/demoparser](https://github.com/LaihoE/demoparser) provides the Rust decoder and [Python bindings](https://pypi.org/project/demoparser2/). For custom tick queries or additional game events, start with the upstream API.
+- [python-zstandard](https://github.com/indygreg/python-zstandard) decompresses Zstandard streams.
+- [pandas](https://github.com/pandas-dev/pandas) provides the tabular data structures used for event processing.
+
+The [MIT license](LICENSE) covers the NextRound package. Dependencies retain their own licenses.

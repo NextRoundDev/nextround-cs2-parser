@@ -1,0 +1,108 @@
+{
+  "map_name": "de_example",
+  "players": [
+    {
+      "name": "Echo",
+      "steamid": "1",
+      "team_number": 2
+    },
+    {
+      "name": "Moss",
+      "steamid": "2",
+      "team_number": 2
+    },
+    {
+      "name": "Finch",
+      "steamid": "3",
+      "team_number": 3
+    },
+    {
+      "name": "Kite",
+      "steamid": "4",
+      "team_number": 3
+    }
+  ],
+  "rounds": [
+    {
+      "end_tick": 5184,
+      "reason": "bomb_defused",
+      "round": 1,
+      "start_tick": 1024,
+      "winner": "CT"
+    }
+  ],
+  "kills": [
+    {
+      "assistedflash": false,
+      "assister_name": null,
+      "assister_steamid": null,
+      "attacker_name": "Moss",
+      "attacker_steamid": "2",
+      "event": "player_death",
+      "headshot": true,
+      "round": 1,
+      "tick": 2800,
+      "user_name": "Kite",
+      "user_steamid": "4",
+      "weapon": "ak47"
+    },
+    {
+      "assistedflash": false,
+      "assister_name": null,
+      "assister_steamid": null,
+      "attacker_name": "Finch",
+      "attacker_steamid": "3",
+      "event": "player_death",
+      "headshot": false,
+      "round": 1,
+      "tick": 3300,
+      "user_name": "Moss",
+      "user_steamid": "2",
+      "weapon": "m4a1"
+    },
+    {
+      "assistedflash": false,
+      "assister_name": null,
+      "assister_steamid": null,
+      "attacker_name": "Finch",
+      "attacker_steamid": "3",
+      "event": "player_death",
+      "headshot": true,
+      "round": 1,
+      "tick": 4576,
+      "user_name": "Echo",
+      "user_steamid": "1",
+      "weapon": "m4a1"
+    }
+  ],
+  "bombs": [
+    {
+      "event": "bomb_planted",
+      "round": 1,
+      "site": 0,
+      "tick": 3648,
+      "user_name": "Echo",
+      "user_steamid": "1"
+    },
+    {
+      "event": "bomb_defused",
+      "round": 1,
+      "site": 0,
+      "tick": 5184,
+      "user_name": "Finch",
+      "user_steamid": "3"
+    }
+  ],
+  "grenades": [
+    {
+      "event": "smokegrenade_detonate",
+      "round": 1,
+      "tick": 4160,
+      "user_name": "Finch",
+      "user_steamid": "3",
+      "x": 120,
+      "y": -160,
+      "z": 32
+    }
+  ]
+}
