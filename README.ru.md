@@ -4,6 +4,12 @@
 
 # NextRound CS2 Demo Parser
 
+**[Открыть демку прямо в браузере ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Скачать Python-пакет](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
+
+Попробуйте вымышленный раунд 2 на 2 или выберите свою запись. Сразу доступны таблица игроков, раунды, убийства, бомба и гранаты. Браузер обрабатывает файл локально и поддерживает `.dem`, `.dem.zst` и `.dem.gz` до 512 МиБ после распаковки. В браузере список игроков строится по событиям. Для полного состава, ZIP и больших файлов используйте Python.
+
+Если парсер пригодился, поставьте звезду на GitHub, чтобы легко найти его снова.
+
 Локально разбирает демозаписи Counter-Strike 2 и экспортирует раунды и игровые события в JSON или CSV. Поддерживает Python 3.10 и новее. Обработка выполняется на компьютере, аккаунт и API-ключ не нужны.
 
 [![Tests](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml/badge.svg)](https://github.com/Dor1zz/nextround-cs2-parser/actions/workflows/tests.yml)
@@ -19,7 +25,7 @@
 Установите Python 3.10 или новее. Нужна платформа, для которой доступна сборка [demoparser2](https://pypi.org/project/demoparser2/#files).
 
 ```sh
-python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.1.1/nextround_cs2_parser-0.1.1-py3-none-any.whl
+python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
 ```
 
 ## Быстрый запуск
@@ -30,11 +36,26 @@ nextround-cs2 match.dem.zst --json match.json --csv tables
 
 JSON и CSV можно не указывать. Тогда команда выведет краткую сводку. Также доступен запуск через `python -m nextround_cs2`.
 
+## Статистика игроков и пакетный разбор
+
+```sh
+nextround-cs2 match.dem.zst --scoreboard
+nextround-cs2 --batch demos --out results
+```
+
+Первая команда выводит убийства, ассисты, смерти, K/D и процент убийств в голову. Убийства союзников учитываются, самоубийства и смерти от окружения добавляют только смерть. Если делитель равен нулю, выводится прочерк.
+
+Вторая команда читает файлы прямо из папки `demos`, без вложенных папок. Для каждой демки создаётся каталог вида `results/match.dem.zst/` с файлами `scoreboard.csv`, `match.json` и пятью CSV в `tables/`. Входной и выходной каталоги должны быть раздельными. Если папка результата уже существует, разбор останавливается до записи. Ошибка чтения одного файла не мешает обработке остальных, команда вернёт код 1.
+
+## Python API
+
 ```python
 from nextround_cs2 import parse_demo
 
 match = parse_demo("match.dem.zst")
 print(match.map_name, len(match.players), len(match.rounds))
+print(match.scoreboard())
+match.export_scoreboard("scoreboard.csv")
 
 for event in match.bombs:
     if event["event"] == "bomb_defused":

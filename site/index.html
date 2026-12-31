@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Open a CS2 or FACEIT demo in your browser. Get player stats, round results and kill logs. Export CSV and JSON locally with no upload or account.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CS2 Demo Parser | FACEIT scoreboard, CSV and JSON | NextRound</title>
+<link rel="canonical" href="https://dor1zz.github.io/nextround-cs2-parser/">
+<meta property="og:title" content="NextRound · CS2 Demo Parser">
+<meta property="og:description" content="Drop a demo, see the scoreboard and take your data with you. Everything runs locally.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Dor1zz/nextround-cs2-parser/main/docs/cover.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="./"><svg viewBox="0 0 48 32" width="39" aria-hidden="true"><path d="M0 0h13l12 16-12 16H0l12-16zM20 0h13l12 16-12 16H20l12-16z"/></svg> NEXTROUND</a>
+<a href="#python">Python CLI</a>
+<a class="star" href="https://github.com/Dor1zz/nextround-cs2-parser"><span>☆</span> Star on GitHub</a>
+</nav></header>
+<main>
+<section id="drop">
+<img class="radar" src="radar.svg" alt="">
+<div class="intro">
+<div class="eyebrow"><i></i> LOCAL PROCESSING</div>
+<h1><em>CS2</em> Demo Parser</h1>
+<p>Drop a Counter-Strike 2 or FACEIT replay here to see player stats and export match events. Your file stays on this device.</p>
+<div class="actions"><input type="file" id="file" accept=".dem,.zst,.gz" hidden>
+<button id="open" class="primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 19V5h7l3 3h9v4M2 19l4-8h17l-4 8z"/></svg>Open demo</button>
+<button id="sample">Try sample <span>↓</span></button><button hidden id="cancel">Cancel</button></div>
+<small>.dem &nbsp; .dem.zst &nbsp; .dem.gz &nbsp; · &nbsp; 512 MiB unpacked</small>
+<div id="status" role="status"></div>
+</div></section>
+<section id="results" aria-label="Match results" hidden>
+<div class="row"><div class="title"><h2 id="map"></h2><strong id="badge">SAMPLE</strong></div>
+<div class="actions"><button id="csv">↓ CSV</button><button id="json">↓ JSON</button></div></div>
+<p id="details"></p>
+<div class="panel"><div class="tabs" aria-label="Choose a table" role="group"></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div></div>
+<small id="hint"></small>
+</section>
+<section id="python">
+<div class="eyebrow">PYTHON &amp; CLI</div><h2>Parse a folder of demos</h2>
+<p>For ZIP files, larger demos or batch exports, install the Python package and run these commands in your terminal.</p>
+<div class="code"><pre><code id="commands">python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
+nextround-cs2 --batch demos --out results</code></pre><button id="copy">Copy</button></div>
+<p><a href="https://github.com/Dor1zz/nextround-cs2-parser#readme">Documentation ↗</a> &nbsp; · &nbsp; <a href="https://github.com/Dor1zz/nextround-cs2-parser/blob/main/README.ru.md" lang="ru">Инструкция на русском ↗</a></p>
+</section>
+</main>
+<footer>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a></footer>
+</body></html>

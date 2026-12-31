@@ -87,3 +87,110 @@ class Match:
                         {key: _safe_csv_cell(value) for key, value in row.items()}
                         for row in rows
                     )
+
+    def scoreboard(self) -> list[dict[str, Any]]:
+        """Summarize kills, assists and deaths by stable Steam ID.
+
+        Recorded team kills count as kills because event exports do not carry
+        reliable round-time team membership. World deaths and suicides count
+        as deaths, but never as kills.
+        """
+        def valid_id(value: Any) -> str | None:
+            if isinstance(value, bool) or value is None:
+                return None
+            sid = str(value).strip()
+            if not sid.isascii() or not sid.isdecimal():
+                return None
+            normalized = sid.lstrip("0")
+            return normalized or None
+
+        rows: dict[str, dict[str, Any]] = {}
+        excluded: set[str] = set()
+
+        def player(sid_value: Any, name: Any = None) -> dict[str, Any] | None:
+            sid = valid_id(sid_value)
+            if sid is None:
+                return None
+            entry = rows.setdefault(sid, {
+                "steamid": sid,
+                "name": None,
+                "kills": 0,
+                "assists": 0,
+                "deaths": 0,
+                "headshots": 0,
+            })
+            if entry["name"] is None and isinstance(name, str) and name.strip():
+                entry["name"] = name
+            return entry
+
+        for roster_row in self.players:
+            team = roster_row.get("team_number", roster_row.get("team"))
+            sid = valid_id(roster_row.get("steamid"))
+            if str(team).strip().casefold() in {
+                "0", "1", "spectator", "spectators", "unassigned",
+            }:
+                if sid is not None:
+                    excluded.add(sid)
+                continue
+            if sid is not None:
+                excluded.discard(sid)
+            player(sid, roster_row.get("name"))
+
+        for event in self.kills:
+            victim_id = valid_id(event.get("user_steamid"))
+            attacker_id = valid_id(event.get("attacker_steamid"))
+            assister_id = valid_id(event.get("assister_steamid"))
+            weapon = event.get("weapon")
+
+            victim = (
+                None if victim_id in excluded else player(victim_id, event.get("user_name"))
+            )
+            attacker = (
+                None if attacker_id in excluded else player(attacker_id, event.get("attacker_name"))
+            )
+            assister = (
+                None if assister_id in excluded else player(assister_id, event.get("assister_name"))
+            )
+
+            if victim is not None:
+                victim["deaths"] += 1
+            is_player_kill = (
+                attacker is not None and victim is not None and attacker_id != victim_id
+                and not (isinstance(weapon, str) and weapon.casefold() == "world")
+            )
+            if is_player_kill:
+                attacker["kills"] += 1
+                if event.get("headshot") is True:
+                    attacker["headshots"] += 1
+            if (is_player_kill and assister is not None
+                    and assister_id not in {attacker_id, victim_id}):
+                assister["assists"] += 1
+
+        result = []
+        for entry in rows.values():
+            result.append({
+                "steamid": entry["steamid"],
+                "name": entry["name"],
+                "kills": entry["kills"],
+                "assists": entry["assists"],
+                "deaths": entry["deaths"],
+                "kd": round(entry["kills"] / entry["deaths"], 2)
+                if entry["deaths"] else None,
+                "hs_percent": round(entry["headshots"] * 100 / entry["kills"], 1)
+                if entry["kills"] else None,
+            })
+        return sorted(result, key=lambda row: (
+            -row["kills"], row["deaths"], (row["name"] or "").casefold(), row["steamid"],
+        ))
+
+    def export_scoreboard(self, path: str | Path) -> None:
+        """Write the player scoreboard to one UTF-8 CSV file."""
+        rows = self.scoreboard()
+        columns = ("steamid", "name", "kills", "assists", "deaths", "kd", "hs_percent")
+        with Path(path).open("w", encoding="utf-8", newline="") as file:
+            writer = csv.DictWriter(file, fieldnames=columns, extrasaction="raise")
+            writer.writeheader()
+            writer.writerows(
+                {key: _safe_csv_cell(value) for key, value in row.items()}
+                for row in rows
+            )

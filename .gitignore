@@ -29,3 +29,11 @@ __pycache__/
 !/examples/tables/grenades.csv
 !/.github/workflows/browser.yml
 !/tools/build_browser.sh
+!/site/index.html
+!/site/style.css
+!/site/app.js
+!/site/worker.js
+!/site/radar.svg
+!/site/sitemap.xml
+!/.github/workflows/publish.yml
+!/MANIFEST.in

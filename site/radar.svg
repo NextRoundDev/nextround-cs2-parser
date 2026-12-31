@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390">
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#243a49"/></pattern>
+ <radialGradient id="glow"><stop stop-color="#193c47"/><stop offset="1" stop-color="#0a1017"/></radialGradient>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="#ffbc49" opacity=".55" stroke-width="2"/></pattern>
+</defs>
+<ellipse cx="275" cy="196" rx="241" ry="193" fill="url(#glow)"/>
+<circle cx="275" cy="196" r="176" fill="url(#grid)"/>
+<g fill="none" stroke="#34515d"><circle cx="275" cy="196" r="177"/><circle cx="275" cy="196" r="168" stroke-dasharray="1 6" stroke-width="4"/><circle cx="275" cy="196" r="102" stroke-dasharray="3 6"/><path d="M55 196H495M275 6V386" stroke-dasharray="6 5"/></g>
+<g transform="rotate(-12 275 196)" stroke-linejoin="round">
+<path d="M154 100h44V68h77v39h41V80h59v25h34v82h-56v36h37v62h-54v38h-78v-43h-22v-45h-44v37h-55v-66h30v-53h-13z" fill="#1d3442" stroke="#678899" stroke-width="2"/>
+<path d="M176 121h43V88h36v39h80V99h21v28h33v39h-56v78h35v19h-54v38h-35v-43h-22v-44h-88v37h-12v-25h31v-94h-12z" fill="#0d1c27" stroke="#416072" stroke-width="2"/>
+<path d="M221 139h72v20h-45v31h-27zM303 151h19v58h-19zM263 180h25v49h-25zM304 244h-18v26h18z" fill="#34515e" stroke="#628090"/>
+<path d="M166 104h45v43h-45zM319 238h47v39h-47z" fill="url(#hatch)" stroke="#ffbc49"/>
+<path d="M267 295v-52l-36-40h-29v-55M369 134h-63l-12 39v62l28 22" stroke="#ffbf54" fill="none" stroke-width="1.8" stroke-dasharray="4 5"/>
+<g fill="#ffbc49" stroke="#0a1017" stroke-width="2"><circle cx="266" cy="298" r="7"/><circle cx="241" cy="213" r="7"/><circle cx="368" cy="134" r="7"/><circle cx="294" cy="188" r="7"/></g>
+<g fill="#64dfc9" stroke="#0a1017" stroke-width="2"><circle cx="179" cy="166" r="7"/><circle cx="212" cy="94" r="7"/><circle cx="343" cy="214" r="7"/><circle cx="322" cy="289" r="7"/></g>
+<g font-family="monospace" font-size="23" font-weight="bold" text-anchor="middle" fill="#ffc454"><text x="189" y="134">A</text><text x="342" y="266">B</text></g>
+</g>
+<path d="M54 94V72h21m403 0h21v22M54 296v22h21m403 0h21v-22" fill="none" stroke="#456370" stroke-width="2"/>
+</svg>

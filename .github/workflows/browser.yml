@@ -1,11 +1,14 @@
-name: Browser decoder
+name: Browser parser and GitHub Pages
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/browser.yml, tools/build_browser.sh]
+    paths: [.github/workflows/browser.yml, tools/build_browser.sh, 'site/**', examples/match.json]
 permissions:
   contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,9 +18,36 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install 1.97.1 --profile minimal --target wasm32-unknown-unknown
       - run: bash tools/build_browser.sh
-      - uses: actions/upload-artifact@v4
+      - run: |
+          cp examples/match.json site/sample.json
+          node --input-type=module --check < site/worker.js
+          node --input-type=module --check < site/app.js
+          test -s site/vendor/demoparser2_bg.wasm
+      - name: Exercise the WASM event decoder on a synthetic truncated header
+        run: |
+          cp site/vendor/demoparser2.js ./decoder.mjs
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {initSync, parseEvents} from './decoder.mjs';
+          initSync({module: readFileSync('site/vendor/demoparser2_bg.wasm')});
+          const input = new Uint8Array(64);
+          input.set(new TextEncoder().encode('PBDEMS2'));
+          assert.throws(() => parseEvents(input, ['player_death'], [], []), /ClassMapperNotFoundFirstPass/);
+          JS
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: browser-decoder
-          path: site/vendor/
-          if-no-files-found: error
-          retention-days: 7
+          path: site
+  deploy:
+    needs: build
+    if: github.repository == 'Dor1zz/nextround-cs2-parser' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

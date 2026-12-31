@@ -5,9 +5,11 @@
 
 # NextRound CS2 Demo Parser
 
-Turn a Counter-Strike 2 replay into **one JSON file or five CSV tables**.
-Read a compressed FACEIT demo directly from Python or the command line.
-Everything runs locally, without an account, API key or upload.
+**[Open a demo in your browser ↗](https://dor1zz.github.io/nextround-cs2-parser/)** · [Download the Python package](https://github.com/Dor1zz/nextround-cs2-parser/releases/latest)
+
+Try a fictional 2v2 or open your own `.dem`, `.dem.zst` or `.dem.gz`. See the scoreboard, rounds, kills, bomb events and grenades. Browser processing stays on your device and supports up to 512 MiB unpacked. Players are identified from recorded events. For the full roster, ZIP or larger files, use Python.
+
+If the parser helped you, star the repository to find it again.
 
 **Built on [demoparser2](https://github.com/LaihoE/demoparser) by [LaihoE](https://github.com/LaihoE) and contributors.**
 Their Rust decoder reads the demo and extracts game events. NextRound handles the archives,
@@ -20,15 +22,26 @@ aligns events with completed rounds and exports the results.
 ## Try it
 
 Use Python 3.10 or later on a platform with a [demoparser2 wheel](https://pypi.org/project/demoparser2/#files).
-Install the [v0.1.1 wheel](https://github.com/Dor1zz/nextround-cs2-parser/releases/tag/v0.1.1) directly with pip.
+Install the [v0.2.0 wheel](https://github.com/Dor1zz/nextround-cs2-parser/releases/tag/v0.2.0) directly with pip.
 
 ```sh
-python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.1.1/nextround_cs2_parser-0.1.1-py3-none-any.whl
+python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
 nextround-cs2 match.dem.zst --json match.json --csv tables
 ```
 
 Omit both output flags for a one-line summary. You can also run
 `python -m nextround_cs2`. Use fresh output paths to avoid replacing previous exports.
+
+## Player stats and batch conversion
+
+```sh
+nextround-cs2 match.dem.zst --scoreboard
+nextround-cs2 --batch demos --out results
+```
+
+The scoreboard shows kills, assists, deaths, K/D and the percentage of kills that were headshots. Team kills count. Suicides and world deaths only add a death. A dash means a zero denominator.
+
+Batch mode processes files directly inside `demos`, one at a time. Each replay gets a directory such as `results/match.dem.zst/` with `scoreboard.csv`, `match.json` and five CSV files in `tables/`. Keep the input and output folders separate. Existing result directories stop the batch before any writes. A bad replay is skipped, the rest run and the command exits with status 1.
 
 ## What happened after the plant?
 
@@ -50,6 +63,8 @@ from nextround_cs2 import parse_demo
 
 match = parse_demo("match.dem.zst")
 print(match.map_name, len(match.players), len(match.rounds))
+print(match.scoreboard())
+match.export_scoreboard("scoreboard.csv")
 
 # Which rounds ended with a defuse?
 for event in match.bombs:
@@ -105,6 +120,7 @@ expected outcome and a minimal anonymized example. Please keep private replays o
 ## Credits and license
 
 - [LaihoE/demoparser](https://github.com/LaihoE/demoparser) provides the Rust decoder and [Python bindings](https://pypi.org/project/demoparser2/). For custom tick queries or additional game events, start with the upstream API.
+- [fzstd](https://github.com/101arrowz/fzstd) handles Zstandard in the browser. The [browser build](tools/build_browser.sh) compiles LaihoE’s WebAssembly bindings at a pinned revision with native profiling timers disabled.
 - [python-zstandard](https://github.com/indygreg/python-zstandard) decompresses Zstandard streams.
 - [pandas](https://github.com/pandas-dev/pandas) provides the tabular data structures used for event processing.
 
