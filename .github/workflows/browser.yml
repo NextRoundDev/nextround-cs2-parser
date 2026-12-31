@@ -1,0 +1,23 @@
+name: Browser decoder
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/browser.yml, tools/build_browser.sh]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --target wasm32-unknown-unknown
+      - run: bash tools/build_browser.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-decoder
+          path: site/vendor/
+          if-no-files-found: error
+          retention-days: 7

@@ -27,3 +27,5 @@ __pycache__/
 !/examples/tables/rounds.csv
 !/examples/tables/bombs.csv
 !/examples/tables/grenades.csv
+!/.github/workflows/browser.yml
+!/tools/build_browser.sh
