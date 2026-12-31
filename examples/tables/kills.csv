@@ -1,0 +1,4 @@
+assistedflash,assister_name,assister_steamid,attacker_name,attacker_steamid,event,headshot,round,tick,user_name,user_steamid,weapon
+False,,,Moss,2,player_death,True,1,2800,Kite,4,ak47
+False,,,Finch,3,player_death,False,1,3300,Moss,2,m4a1
+False,,,Finch,3,player_death,True,1,4576,Echo,1,m4a1

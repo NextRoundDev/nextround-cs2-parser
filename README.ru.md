@@ -12,12 +12,14 @@
 
 [Как собрать свежий декодер LaihoE из исходников](docs/upstream.md). Это дополнительный вариант для Python 3.11. Для обычной установки Rust не требуется.
 
+[Как разобрать демку FACEIT и открыть CSV в Excel](docs/faceit-demo-to-csv.ru.md) · [Таблица убийств](examples/tables/kills.csv) · [Первый килл после плента](examples/post_plant.py)
+
 ## Установка
 
 Установите Python 3.10 или новее. Нужна платформа, для которой доступна сборка [demoparser2](https://pypi.org/project/demoparser2/#files).
 
 ```sh
-python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.1.0/nextround_cs2_parser-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.1.1/nextround_cs2_parser-0.1.1-py3-none-any.whl
 ```
 
 ## Быстрый запуск

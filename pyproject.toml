@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nextround-cs2-parser"
-version = "0.1.0"
+version = "0.1.1"
 description = "Turn local CS2 demos and compressed archives into round-by-round JSON and CSV."
 readme = "README.md"
+keywords = ["cs2", "counter-strike-2", "demo-parser", "faceit", "csv", "json", "demoparser2"]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
@@ -14,6 +15,8 @@ dependencies = ["demoparser2>=0.42.2,<0.43", "zstandard>=0.22", "pandas>=2"]
 
 [project.urls]
 Repository = "https://github.com/Dor1zz/nextround-cs2-parser"
+Documentation = "https://github.com/Dor1zz/nextround-cs2-parser/blob/main/docs/faceit-demo-to-csv.md"
+Changelog = "https://github.com/Dor1zz/nextround-cs2-parser/releases"
 
 [project.scripts]
 nextround-cs2 = "nextround_cs2.__main__:main"

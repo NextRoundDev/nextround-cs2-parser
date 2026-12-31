@@ -19,3 +19,11 @@ __pycache__/
 !/tools/build_upstream_decoder.py
 !/.github/workflows/upstream.yml
 !/docs/upstream.md
+!/examples/post_plant.py
+!/docs/faceit-demo-to-csv.md
+!/docs/faceit-demo-to-csv.ru.md
+!/examples/tables/players.csv
+!/examples/tables/kills.csv
+!/examples/tables/rounds.csv
+!/examples/tables/bombs.csv
+!/examples/tables/grenades.csv

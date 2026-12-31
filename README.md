@@ -15,13 +15,15 @@ aligns events with completed rounds and exports the results.
 
 [Try the newer upstream decoder](docs/upstream.md) for an optional source build pinned to a specific revision. The standard install below uses a published wheel and needs no Rust compiler.
 
+[Convert a FACEIT demo to CSV](docs/faceit-demo-to-csv.md) · [Preview kills.csv](examples/tables/kills.csv) · [Find the first post-plant kill](examples/post_plant.py)
+
 ## Try it
 
 Use Python 3.10 or later on a platform with a [demoparser2 wheel](https://pypi.org/project/demoparser2/#files).
-Install the [v0.1.0 wheel](https://github.com/Dor1zz/nextround-cs2-parser/releases/tag/v0.1.0) directly with pip.
+Install the [v0.1.1 wheel](https://github.com/Dor1zz/nextround-cs2-parser/releases/tag/v0.1.1) directly with pip.
 
 ```sh
-python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.1.0/nextround_cs2_parser-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/Dor1zz/nextround-cs2-parser/releases/download/v0.1.1/nextround_cs2_parser-0.1.1-py3-none-any.whl
 nextround-cs2 match.dem.zst --json match.json --csv tables
 ```
 
