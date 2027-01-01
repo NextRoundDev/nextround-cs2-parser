@@ -33,6 +33,7 @@ __pycache__/
 !/site/index.html
 !/site/style.css
 !/site/app.js
+!/site/metrics.js
 !/site/worker.js
 !/site/radar.svg
 !/site/nextround.png

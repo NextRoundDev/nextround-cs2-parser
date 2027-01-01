@@ -22,6 +22,7 @@ jobs:
           cp examples/match.json site/sample.json
           node --input-type=module --check < site/worker.js
           node --input-type=module --check < site/app.js
+          node --input-type=module --check < site/metrics.js
           test -s site/vendor/demoparser2_bg.wasm
       - name: Exercise the WASM event decoder on a synthetic truncated header
         run: |

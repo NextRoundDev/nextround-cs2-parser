@@ -1,3 +1,6 @@
+// Tracking protection must never prevent local parsing or downloads.
+let count = () => {};
+import('./metrics.js').then(module => { count = module.count; }).catch(() => {});
 const $ = selector => document.querySelector(selector);
 const tabs = {
   scoreboard:['Scoreboard','name','kills','assists','deaths','kd','hs_percent'],
@@ -79,6 +82,7 @@ function download(file, data, type) {
   a.href = URL.createObjectURL(new Blob([data], {type}));
   a.download = file;
   a.click();
+  if (match !== sample) count(file === 'match.json' ? 'export_json' : 'export_csv');
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 function quote(value) {
@@ -106,19 +110,24 @@ function openFile(file) {
   if (!file) return;
   if (!/\.dem(\.zst|\.gz)?$/i.test(file.name)) return stop('Choose .dem, .dem.zst or .dem.gz. For ZIP, use the Python CLI below.');
   if (file.size > 512 * 1024 * 1024) return stop('Files over 512 MiB need the Python CLI below.');
+  count('parse_start');
   $('#status').textContent = 'Reading your demo locally…';
   $('#cancel').hidden = false;
   $('#open').disabled = true;
-  const fail = () => stop('Browser could not finish. Try the Python CLI below.');
+  const fail = (message = 'Browser could not finish.') => {
+    stop(message + ' Try the Python CLI below.');
+    count('parse_error');
+  };
   try {
     worker = new Worker('worker.js', {type:'module'});
     worker.onmessage = ({data}) => {
-      if (data.error) return stop(data.error + ' Try the Python CLI below.');
+      if (data.error) return fail(data.error);
       stop();
       show(data.match, false);
+      count('parse_success');
       $('#results').scrollIntoView({block:'start'});
     };
-    worker.onerror = fail;
+    worker.onerror = () => fail();
     timeout = setTimeout(fail, 120000);
     worker.postMessage(file);
   } catch { fail(); }
@@ -138,6 +147,7 @@ $('#copy').onclick = async e => {
   try {
     await navigator.clipboard.writeText($('#commands').textContent);
     button.textContent = 'Copied';
+    count('copy_cli');
   } catch {
     window.getSelection().selectAllChildren($('#commands'));
     button.textContent = 'Selected';
@@ -152,6 +162,7 @@ try {
   $('#sample').onclick = () => {
     stop();
     show(sample, true);
+    count('try_sample');
     $('#results').scrollIntoView({block:'start'});
   };
 } catch { $('#sample').hidden = true; }

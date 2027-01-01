@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Open a CS2 or FACEIT demo in your browser. Get player stats, round results and kill logs. Export CSV and JSON locally with no upload or account.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; frame-src https://dor1zz.github.io/parser-metrics/; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>CS2 Demo Parser | FACEIT scoreboard, CSV and JSON | NextRound Dev</title>
 <link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/">
 <link rel="alternate" hreflang="en" href="https://nextrounddev.github.io/nextround-cs2-parser/">
@@ -39,6 +39,7 @@
 <button id="open" class="primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 19V5h7l3 3h9v4M2 19l4-8h17l-4 8z"/></svg>Open demo</button>
 <button id="sample">Try sample <span>↓</span></button><button hidden id="cancel">Cancel</button></div>
 <small>.dem &nbsp; .dem.zst &nbsp; .dem.gz &nbsp; · &nbsp; 512 MiB unpacked</small>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
 <div id="status" role="status"></div>
 </div></section>
 <section id="results" aria-label="Match results" hidden>
@@ -58,5 +59,5 @@ nextround-cs2 --batch demos --out results</code></pre><button id="copy">Copy</bu
 <p><a href="https://github.com/NextRoundDev/nextround-cs2-parser#readme">Documentation ↗</a> &nbsp; · &nbsp; <a href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/README.ru.md" lang="ru">Инструкция на русском ↗</a></p>
 </section>
 </main>
-<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a></footer>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a><p id="privacy">With your permission, Yandex Metrica uses cookies and browser information to count visits, samples, parse attempts, successes, errors, exports and CLI command copies. No session recordings, demo contents, file names or player details are sent. Uncheck the box above to stop sharing. Python and CLI runs are never tracked. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
 </body></html>
