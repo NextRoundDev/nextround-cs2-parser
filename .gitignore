@@ -38,5 +38,7 @@ __pycache__/
 !/site/nextround.png
 !/site/icon.png
 !/site/sitemap.xml
+!/site/faceit-demo-to-csv.html
+!/site/faceit-demo-to-csv-ru.html
 !/.github/workflows/publish.yml
 !/MANIFEST.in

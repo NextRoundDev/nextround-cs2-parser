@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Как открыть демку CS2 или FACEIT в парсере NextRound Dev, выбрать таблицу и скачать CSV или JSON. Также есть инструкция для Python CLI.">
+<meta name="author" content="NextRound Dev">
+<meta name="robots" content="index,follow">
+<title>Демка FACEIT в CSV и JSON | Парсер демо CS2 | NextRound Dev</title>
+<link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv-ru.html">
+<link rel="alternate" hreflang="en" href="https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv.html">
+<link rel="alternate" hreflang="ru" href="https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv-ru.html">
+<link rel="alternate" hreflang="x-default" href="https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv.html">
+<meta property="og:site_name" content="NextRound Dev">
+<meta property="og:title" content="Демка FACEIT в CSV и JSON | NextRound Dev">
+<meta property="og:description" content="Откройте демку CS2 в браузере, выберите таблицу и сохраните CSV или JSON на своём устройстве.">
+<meta property="og:url" content="https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv-ru.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="NextRound Dev"><img src="nextround.png" alt="NextRound" width="1545" height="267"><span>DEV</span></a>
+<a href="./">Парсер</a>
+<a href="faceit-demo-to-csv.html" lang="en">English</a>
+</nav></header>
+<main class="guide">
+<section>
+<div class="eyebrow">ИНСТРУКЦИЯ ПО ДЕМКАМ CS2</div>
+<h1>Демка FACEIT в CSV и JSON</h1>
+<p>Откройте демку Counter-Strike 2, посмотрите таблицы матча и сохраните данные для Excel или скрипта. Браузерный парсер обрабатывает файл на вашем устройстве и не загружает его на сервер.</p>
+</section>
+<section>
+<h2>1. Откройте демку в браузере</h2>
+<p>Перейдите в <a href="./">парсер демо CS2</a>, нажмите <strong>Open demo</strong> и выберите файл демки на компьютере. Поддерживаются <code>.dem</code>, <code>.dem.zst</code> и <code>.dem.gz</code> размером до 512 МиБ после распаковки. ZIP-архивы в браузерной версии не поддерживаются.</p>
+</section>
+<section>
+<h2>2. Выберите таблицу</h2>
+<p>После разбора переключайтесь между вкладками с табло, раундами, убийствами, событиями с бомбой и гранатами. Перед выгрузкой CSV выберите нужную таблицу. Список игроков строится по участникам событий и может не включать всех, кто заходил на сервер.</p>
+</section>
+<section>
+<h2>3. Скачайте CSV или JSON</h2>
+<p>Нажмите <strong>CSV</strong>, чтобы скачать выбранную таблицу для Excel. Кнопка <strong>JSON</strong> сохраняет все разобранные данные матча. CSV подходит для отдельной таблицы, JSON хранит структурированный результат целиком.</p>
+<p>При импорте CSV в Excel выберите UTF-8 и задайте для SteamID тип «Текст», чтобы Excel не округлил длинные номера. Перед публикацией проверьте имена и ID в выгрузке.</p>
+</section>
+<section>
+<h2>Python CLI для папок и ZIP</h2>
+<p>Python-пакет умеет обрабатывать папки и ZIP-архивы, в которых находится ровно одна поддерживаемая демка. Установите его по <a href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/README.ru.md#установка">инструкции проекта</a> и выполните команду для своей демки.</p>
+<div class="code"><pre><code>nextround-cs2 match.dem.zst --json match.json --csv tables</code></pre></div>
+<p>Команда создаст <code>match.json</code> и сохранит CSV-таблицы в папке <code>tables</code>. Форматы, примеры и ограничения перечислены в <a href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/docs/faceit-demo-to-csv.ru.md">подробной инструкции</a>.</p>
+</section>
+</main>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Открытые инструменты команды <a href="https://nextroundai.ru/">NextRound</a></div>Для разбора демо используется <a href="https://github.com/LaihoE/demoparser">demoparser2 от LaihoE и авторов проекта</a>.</footer>
+</body></html>

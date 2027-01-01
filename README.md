@@ -7,7 +7,7 @@
 
 **[NextRound Dev](https://github.com/NextRoundDev)** is where the [NextRound](https://nextroundai.ru/) team shares open-source tools for developers working with CS2 data.
 
-**[Open a demo in your browser ↗](https://nextrounddev.github.io/nextround-cs2-parser/)** · [Download the Python package](https://github.com/NextRoundDev/nextround-cs2-parser/releases/latest)
+**[Open a demo in your browser ↗](https://nextrounddev.github.io/nextround-cs2-parser/)** · [Download the Python package](https://github.com/NextRoundDev/nextround-cs2-parser/releases/latest) · [FACEIT demo to CSV and JSON](https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv.html)
 
 Try a fictional 2v2 or open your own `.dem`, `.dem.zst` or `.dem.gz`. See the scoreboard, rounds, kills, bomb events and grenades. Browser processing stays on your device and supports up to 512 MiB unpacked. Players are identified from recorded events. For the full roster, ZIP or larger files, use Python.
 

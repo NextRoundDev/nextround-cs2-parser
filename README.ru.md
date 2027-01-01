@@ -6,7 +6,7 @@
 
 **[NextRound Dev](https://github.com/NextRoundDev)** объединяет открытые инструменты команды [NextRound](https://nextroundai.ru/) для разработчиков, которые работают с данными CS2.
 
-**[Открыть демку прямо в браузере ↗](https://nextrounddev.github.io/nextround-cs2-parser/)** · [Скачать Python-пакет](https://github.com/NextRoundDev/nextround-cs2-parser/releases/latest)
+**[Открыть демку прямо в браузере ↗](https://nextrounddev.github.io/nextround-cs2-parser/)** · [Скачать Python-пакет](https://github.com/NextRoundDev/nextround-cs2-parser/releases/latest) · [Как выгрузить демку FACEIT в CSV и JSON](https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv-ru.html)
 
 Попробуйте вымышленный раунд 2 на 2 или выберите свою запись. Сразу доступны таблица игроков, раунды, убийства, бомба и гранаты. Браузер обрабатывает файл локально и поддерживает `.dem`, `.dem.zst` и `.dem.gz` до 512 МиБ после распаковки. В браузере список игроков строится по событиям. Для полного состава, ZIP и больших файлов используйте Python.
 

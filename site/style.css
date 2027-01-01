@@ -63,6 +63,13 @@ tbody tr:hover{background:#172534}
 pre{padding:6px 0;color:var(--mint);font-size:14px;line-height:1.8;flex:1}
 footer{padding:26px 0 36px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.9}
 footer a,#python a{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.guide{max-width:760px;padding:clamp(32px,6vw,72px) 0}
+.guide h1{font-size:clamp(36px,6vw,58px)}
+.guide section+section{margin-top:32px}
+.guide p{margin-top:14px;max-width:none}
+.guide a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.guide strong{font:inherit;font-weight:bold;letter-spacing:0;padding:0;background:none;border:0}
+.guide code{color:var(--mint)}
 @media(max-width:900px){.radar{width:39%}.intro p{font-size:16px}.intro{width:64%}.intro button{padding:0 16px}}
 @media(max-width:355px){
 .star span:last-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
