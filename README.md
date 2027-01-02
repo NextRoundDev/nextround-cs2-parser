@@ -11,7 +11,9 @@
 
 Try a fictional 2v2 or open your own `.dem`, `.dem.zst` or `.dem.gz`. See the scoreboard, rounds, kills, bomb events and grenades. Browser processing stays on your device and supports up to 512 MiB unpacked. Players are identified from recorded events. For the full roster, ZIP or larger files, use Python.
 
-Optional usage statistics on the hosted parser are off by default. If you opt in, an isolated Yandex Metrica frame receives fixed action names only. It cannot read the replay or the scoreboard. The Python package and CLI have no telemetry.
+[CS2 demo guides](https://nextrounddev.github.io/nextround-cs2-parser/#guides) cover reading a match, CSV and JSON exports, Python, JavaScript and the differences from upstream demoparser2.
+
+Usage statistics are off by default across the NextRound Dev site. If you opt in, an isolated Yandex Metrica frame counts public pages, broad referral sources, parser actions and clicks to this repository. The frame cannot read the replay or scoreboard. The Python package and CLI have no telemetry.
 
 If the parser helped you, star the repository to find it again.
 

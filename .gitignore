@@ -43,3 +43,11 @@ __pycache__/
 !/site/faceit-demo-to-csv-ru.html
 !/.github/workflows/publish.yml
 !/MANIFEST.in
+!/site/cs2-demo-viewer-online.html
+!/site/faceit-demo-analyzer.html
+!/site/cs2-demo-scoreboard.html
+!/site/cs2-demo-parser-python.html
+!/site/cs2-demo-parser-javascript.html
+!/site/demoparser2-vs-nextround.html
+!/site/cs2-demo-to-json.html
+!/site/cs2-demo-to-csv.html

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2 Demo to JSON | Local Match Export | NextRound Dev</title>
+<meta name="description" content="Export a CS2 demo as match.json in your browser. Inspect round and bomb data, then find post-plant kills with a short Python script.">
+<meta name="author" content="NextRound Dev">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-to-json.html">
+<meta property="og:site_name" content="NextRound Dev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-to-json.html">
+<meta property="og:title" content="CS2 Demo to JSON | Local Match Export | NextRound Dev">
+<meta property="og:description" content="Export a CS2 demo as match.json in your browser. Inspect round and bomb data, then find post-plant kills with a short Python script.">
+<meta property="og:image" content="https://raw.githubusercontent.com/NextRoundDev/nextround-cs2-parser/main/docs/dev-preview.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="metrics.js?v=2"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="NextRound Dev"><img src="nextround.png" alt="NextRound" width="1545" height="267"><span>DEV</span></a>
+<a href="./#guides">All guides</a>
+<a class="star" target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">GitHub ↗</a>
+</nav></header>
+<main class="guide">
+<section>
+<div class="eyebrow"><i></i> EXPORT MATCH DATA</div>
+<h1>Convert a CS2 demo to JSON</h1>
+<p class="lead">Save the match as one structured file. Use the round number to join kills, bomb events and grenade events, then use ticks to put them in order.</p>
+<div class="actions"><a href="./" class="star primary">Open CS2 parser →</a><a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">View source ↗</a></div>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
+</section>
+<section>
+<h2>Download match.json</h2>
+<p>Choose <strong>Open demo</strong> in the parser and select a local <code>.dem</code>, <code>.dem.zst</code> or <code>.dem.gz</code> file, up to 512 MiB unpacked. When the map name appears, click <strong>JSON</strong>. You get every parsed table in a single file, regardless of the selected tab.</p>
+<p>For a dry run, download the <a href="sample.json" download="match.json">fictional match as JSON</a>. It has one completed round, three deaths, a smoke, a plant and a defuse. Save it as <code>match.json</code> next to the script below.</p>
+</section>
+<section>
+<h2>Find the kills between plant and defuse</h2>
+<p>The example's <code>bombs</code> array gives two boundaries. Echo planted at tick 3648 and Finch defused at 5184. The following Python snippet filters death events in that round, using the recorded ticks directly.</p>
+<div class="code"><pre><code>import json
+from pathlib import Path
+
+game = json.loads(Path("match.json").read_text(encoding="utf-8"))
+plant, defuse = game["bombs"]  # Two events in this example
+for k in game["kills"]:
+    if (k["round"] == plant["round"]
+            and plant["tick"] &lt; k["tick"] &lt; defuse["tick"]):
+        print(k["tick"], k["attacker_name"], k["user_name"])</code></pre></div>
+<p>The result is <code>4576 Finch Echo</code>. Compare it with the <a href="./#kills">Kills table</a>. For a full match, group the bomb events by round first. Some rounds have no plant, and some end without a defuse.</p>
+</section>
+<section>
+<h2>What to keep when sharing data</h2>
+<p>The browser output includes <code>map_name</code>, <code>rounds</code>, <code>players</code>, <code>kills</code>, <code>bombs</code> and <code>grenades</code>. The scoreboard is calculated from these records. Use <a href="cs2-demo-to-csv.html">Scoreboard CSV</a> if you only want player totals. Review names and Steam IDs before sharing a real export.</p>
+</section>
+<section class="related"><h2>Related guides</h2><p><a href="cs2-demo-to-csv.html">CSV for Excel and Sheets</a> · <a href="cs2-demo-parser-python.html">Python API and CLI</a></p><p><a href="./#guides">All CS2 guides</a></p></section>
+</main>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a><p id="privacy">With your permission, Yandex Metrica uses cookies and browser information across NextRound Dev to count visits, referral sources, parser actions, exports, CLI command copies and clicks to our repository. No recordings, search terms, demo contents, file names or player details are sent by the site. Uncheck the box to stop sharing. Python and CLI runs are private. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
+</body></html>

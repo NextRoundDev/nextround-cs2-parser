@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parse CS2 Demo Files in Python | NextRound Dev</title>
+<meta name="description" content="Install the NextRound Dev CS2 parser and turn local demos into match JSON, CSV tables, scoreboards, or batch exports with Python.">
+<meta name="author" content="NextRound Dev">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-parser-python.html">
+<meta property="og:site_name" content="NextRound Dev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-parser-python.html">
+<meta property="og:title" content="Parse CS2 Demo Files in Python | NextRound Dev">
+<meta property="og:description" content="Install the NextRound Dev CS2 parser and turn local demos into match JSON, CSV tables, scoreboards, or batch exports with Python.">
+<meta property="og:image" content="https://raw.githubusercontent.com/NextRoundDev/nextround-cs2-parser/main/docs/dev-preview.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="metrics.js?v=2"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="NextRound Dev"><img src="nextround.png" alt="NextRound" width="1545" height="267"><span>DEV</span></a>
+<a href="./#guides">All guides</a>
+<a class="star" target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">GitHub ↗</a>
+</nav></header>
+<main class="guide">
+<section>
+<div class="eyebrow"><i></i> BUILD WITH THE PARSER</div>
+<h1>Parse CS2 demos in Python</h1>
+<p class="lead">The NextRound Dev parser turns a local Counter-Strike 2 demo into round, kill, bomb, grenade, and player data. Use the CLI for quick exports or the Python API when you want to work with a match in code.</p>
+<div class="actions"><a href="./" class="star primary">Open CS2 parser →</a><a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">View source ↗</a></div>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
+</section>
+<section>
+<h2>Install and export a match</h2>
+<p>Install the published Python wheel from the <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser/releases/latest">GitHub releases</a>. The package supports Python 3.10 or later and uses the demoparser2 wheel, so the standard install does not require a Rust compiler.</p>
+<div class="code"><pre><code>python -m pip install https://github.com/NextRoundDev/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
+nextround-cs2 match.dem.zst --json match.json --csv tables</code></pre></div>
+<p>Use a fresh output path for each export. The CLI also accepts uncompressed <code>.dem</code>, <code>.dem.gz</code>, and ZIP archives containing one supported demo.</p>
+</section>
+<section>
+<h2>Use the parsed match in Python</h2>
+<p>The library API returns a match object with rounds, players, kills, bomb events, and grenades. Export only the tables you need, or inspect events directly.</p>
+<div class="code"><pre><code>from nextround_cs2 import parse_demo
+
+match = parse_demo("match.dem.zst")
+print(match.map_name, len(match.rounds))
+match.export_scoreboard("scoreboard.csv")
+
+for event in match.bombs:
+    if event["event"] == "bomb_defused":
+        print(event["round"], event["tick"], event["user_name"])</code></pre></div>
+<p>See the <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/README.md">Python API and output schema</a>, or follow the <a href="faceit-demo-to-csv.html">FACEIT demo to CSV guide</a>.</p>
+</section>
+<section>
+<h2>Convert a folder of demos</h2>
+<p>Batch mode reads files directly inside the input folder and writes a separate result directory for each demo. Keep input and output folders separate. Existing result directories stop the batch before it writes.</p>
+<div class="code"><pre><code>nextround-cs2 --batch demos --out results</code></pre></div>
+<p>Each result includes a scoreboard, match JSON, and CSV tables. Read the <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/docs/faceit-demo-to-csv.md">export guide</a> for spreadsheet tips and the <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/README.md#handling-demos">input limits and parser boundaries</a>.</p>
+</section>
+<section class="related"><h2>Related guides</h2><p><a href="cs2-demo-to-json.html">Match JSON and round events</a> · <a href="demoparser2-vs-nextround.html">demoparser2 vs NextRound Dev</a></p><p><a href="./#guides">All CS2 guides</a></p></section>
+</main>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a><p id="privacy">With your permission, Yandex Metrica uses cookies and browser information across NextRound Dev to count visits, referral sources, parser actions, exports, CLI command copies and clicks to our repository. No recordings, search terms, demo contents, file names or player details are sent by the site. Uncheck the box to stop sharing. Python and CLI runs are private. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
+</body></html>

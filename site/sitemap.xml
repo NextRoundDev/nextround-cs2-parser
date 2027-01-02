@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-viewer-online.html</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-analyzer.html</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-scoreboard.html</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-to-csv.html</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-to-json.html</loc></url>
   <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv.html</loc></url>
   <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-to-csv-ru.html</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-parser-python.html</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-parser-javascript.html</loc></url>
+  <url><loc>https://nextrounddev.github.io/nextround-cs2-parser/demoparser2-vs-nextround.html</loc></url>
 </urlset>

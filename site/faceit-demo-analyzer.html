@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FACEIT Demo Analyzer for CS2 Round Outcomes</title>
+<meta name="description" content="Analyze a FACEIT or CS2 .dem.zst locally. Trace kills, bomb events, and completed rounds, with practical fixes for common file errors.">
+<meta name="author" content="NextRound Dev">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-analyzer.html">
+<meta property="og:site_name" content="NextRound Dev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nextrounddev.github.io/nextround-cs2-parser/faceit-demo-analyzer.html">
+<meta property="og:title" content="FACEIT Demo Analyzer for CS2 Round Outcomes">
+<meta property="og:description" content="Analyze a FACEIT or CS2 .dem.zst locally. Trace kills, bomb events, and completed rounds, with practical fixes for common file errors.">
+<meta property="og:image" content="https://raw.githubusercontent.com/NextRoundDev/nextround-cs2-parser/main/docs/dev-preview.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="metrics.js?v=2"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="NextRound Dev"><img src="nextround.png" alt="NextRound" width="1545" height="267"><span>DEV</span></a>
+<a href="./#guides">All guides</a>
+<a class="star" target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">GitHub ↗</a>
+</nav></header>
+<main class="guide">
+<section>
+<div class="eyebrow"><i></i> EXPLORE A MATCH</div>
+<h1>Analyze a FACEIT demo round by round</h1>
+<p class="lead">Use the event tables to answer how a round was won and when its turning points happened. The browser parser reads your selected demo locally and does not send the demo to a server.</p>
+<div class="actions"><a href="./" class="star primary">Open CS2 parser →</a><a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">View source ↗</a></div>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
+</section>
+<section>
+<h2>Open a demo you already have</h2>
+<p>Choose a complete CS2 demo file ending in <code>.dem.zst</code>, <code>.dem.gz</code>, or <code>.dem</code>. The browser parser accepts files up to 512 MiB unpacked and processes them on your device. It does not download a match from FACEIT for you. This guide focuses on investigating events. For export instructions, use the separate <a href="faceit-demo-to-csv.html">FACEIT demo to CSV and JSON guide</a>.</p>
+</section>
+<section>
+<h2>Reconstruct the round outcome</h2>
+<ol><li>In <a href="./#rounds">Rounds</a>, find the round number, winner, end reason, and start and end ticks. This confirms which completed round you are investigating.</li>
+<li>In <a href="./#kills">Kills</a>, read that round's rows in tick order. Identify who was eliminated and whether each listed kill was a headshot.</li>
+<li>In <a href="./#bombs">Bomb</a>, check for a plant, defuse, or explosion and compare its tick with the round end. A bomb event and the round result together distinguish a defuse win from a kill sequence ending the round.</li></ol><p>In the fictional example, round 1 ends with CT winning by bomb_defused at tick 5184. Echo plants at tick 3648, Finch defuses at 5184, and the three listed deaths occur at ticks 2800, 3300, and 4576. The event tables support that timeline. They do not show a video of the fight.</p>
+</section>
+<section>
+<h2>Fix common file errors</h2>
+<ul><li>If the file is a ZIP archive, extract the demo first. ZIP is not accepted by the browser viewer.</li>
+<li>If the file is over 512 MiB, use the Python CLI in the <a href="cs2-demo-parser-python.html">Python setup guide</a>. The same applies if the browser reports a file or memory limit error.</li>
+<li>Check that the download or copy finished, then select the actual demo with its supported <code>.dem</code>, <code>.dem.zst</code>, or <code>.dem.gz</code> suffix. A truncated or damaged recording can fail to parse.</li>
+<li>If parsing succeeds but the last round is absent, the recording may not contain both its round start and completed result. The parser only includes completed rounds.</li></ul></section>
+<section class="related"><h2>Related guides</h2><p><a href="faceit-demo-to-csv.html">FACEIT export walkthrough</a> · <a href="cs2-demo-viewer-online.html">Online CS2 demo viewer</a></p><p><a href="./#guides">All CS2 guides</a></p></section>
+</main>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a><p id="privacy">With your permission, Yandex Metrica uses cookies and browser information across NextRound Dev to count visits, referral sources, parser actions, exports, CLI command copies and clicks to our repository. No recordings, search terms, demo contents, file names or player details are sent by the site. Uncheck the box to stop sharing. Python and CLI runs are private. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
+</body></html>

@@ -1,6 +1,6 @@
 // Tracking protection must never prevent local parsing or downloads.
 let count = () => {};
-import('./metrics.js').then(module => { count = module.count; }).catch(() => {});
+import('./metrics.js?v=2').then(module => { count = module.count; }).catch(() => {});
 const $ = selector => document.querySelector(selector);
 const tabs = {
   scoreboard:['Scoreboard','name','kills','assists','deaths','kd','hs_percent'],
@@ -75,7 +75,8 @@ function show(game, example) {
   $('#details').textContent = example ? 'Fictional 2v2 · 1 round · 3 kills · 1 defuse' :
     [scoreboard(game).length+' players in events', game.rounds.length+' rounds', game.kills.length+' deaths'].join(' · ');
   $('#results').hidden = false;
-  showTable('scoreboard');
+  const requested = location.hash.slice(1);
+  showTable(Object.hasOwn(tabs, requested) ? requested : 'scoreboard');
 }
 function download(file, data, type) {
   const a = document.createElement('a');
@@ -157,7 +158,10 @@ $('#copy').onclick = async e => {
 $('#sample').disabled = true;
 try {
   sample = await (await fetch('sample.json')).json();
-  if (!match) show(sample, true);
+  if (!match) {
+    show(sample, true);
+    if (Object.hasOwn(tabs, location.hash.slice(1)) && !worker) $('#results').scrollIntoView({block:'start'});
+  }
   $('#sample').disabled = false;
   $('#sample').onclick = () => {
     stop();
@@ -165,4 +169,7 @@ try {
     count('try_sample');
     $('#results').scrollIntoView({block:'start'});
   };
-} catch { $('#sample').hidden = true; }
+} catch {
+  $('#sample').hidden = true;
+  if (!match && !worker && !$('#status').textContent) $('#status').textContent = 'Sample unavailable. You can still open your own demo.';
+}

@@ -18,7 +18,8 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="metrics.js?v=2"></script>
 </head>
 <body>
 <header><nav>
@@ -31,6 +32,7 @@
 <div class="eyebrow">CS2 DEMO GUIDE</div>
 <h1>FACEIT demo to CSV and JSON</h1>
 <p>Open a Counter-Strike 2 demo, inspect its match tables, and save data for a spreadsheet or script. The browser parser processes the file on your device without uploading it.</p>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
 </section>
 <section>
 <h2>1. Open the demo in your browser</h2>
@@ -47,10 +49,11 @@
 </section>
 <section>
 <h2>Use the Python CLI for folders and ZIP files</h2>
-<p>The Python package supports batch processing and ZIP files containing exactly one supported demo. Install it using the <a href="https://github.com/NextRoundDev/nextround-cs2-parser#try-it">project instructions</a>, then run this command with your demo file.</p>
+<p>The Python package supports batch processing and ZIP files containing exactly one supported demo. Install it using the <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser#try-it">project instructions</a>, then run this command with your demo file.</p>
 <div class="code"><pre><code>nextround-cs2 match.dem.zst --json match.json --csv tables</code></pre></div>
-<p>This writes JSON to <code>match.json</code> and CSV tables to <code>tables</code>. For the full list of input rules, examples, and limitations, see the <a href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/docs/faceit-demo-to-csv.md">detailed guide</a>.</p>
+<p>This writes JSON to <code>match.json</code> and CSV tables to <code>tables</code>. For the full list of input rules, examples, and limitations, see the <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/docs/faceit-demo-to-csv.md">detailed guide</a>.</p>
 </section>
+<p><a href="./#guides">All guides</a> · <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">GitHub ↗</a></p>
 </main>
-<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Demo decoding is based on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a>.</footer>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Demo decoding is based on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a>.<p id="privacy">With your permission, Yandex Metrica uses cookies and browser information across NextRound Dev to count visits, referral sources, parser actions, exports, CLI command copies and clicks to our repository. No recordings, search terms, demo contents, file names or player details are sent by the site. Uncheck the box to stop sharing. Python and CLI runs are private. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
 </body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2 Demo Scoreboard: K/D, HS%, Assists and Edge Cases</title>
+<meta name="description" content="Learn exactly how the demo viewer calculates K/D, HS%, deaths, and assists, including undefined ratios and excluded kill events.">
+<meta name="author" content="NextRound Dev">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-scoreboard.html">
+<meta property="og:site_name" content="NextRound Dev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-scoreboard.html">
+<meta property="og:title" content="CS2 Demo Scoreboard: K/D, HS%, Assists and Edge Cases">
+<meta property="og:description" content="Learn exactly how the demo viewer calculates K/D, HS%, deaths, and assists, including undefined ratios and excluded kill events.">
+<meta property="og:image" content="https://raw.githubusercontent.com/NextRoundDev/nextround-cs2-parser/main/docs/dev-preview.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="metrics.js?v=2"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="NextRound Dev"><img src="nextround.png" alt="NextRound" width="1545" height="267"><span>DEV</span></a>
+<a href="./#guides">All guides</a>
+<a class="star" target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">GitHub ↗</a>
+</nav></header>
+<main class="guide">
+<section>
+<div class="eyebrow"><i></i> EXPLORE A MATCH</div>
+<h1>How the CS2 demo scoreboard is calculated</h1>
+<p class="lead">This scoreboard is reconstructed from player and death events in the demo. Its K/D and HS% rules differ from simply copying a live match scoreboard.</p>
+<div class="actions"><a href="./" class="star primary">Open CS2 parser →</a><a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">View source ↗</a></div>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
+</section>
+<section>
+<h2>Read the sample scoreboard</h2>
+<p>Finch took two kills and never died. Moss landed one headshot before being traded. The same death events explain why one player has an empty K/D ratio and the other has 100% headshots.</p>
+<div class="scroll panel"><table><thead><tr><th>Player</th><th>Kills</th><th>Assists</th><th>Deaths</th><th>K/D</th><th>HS%</th></tr></thead><tbody>
+<tr><td>Finch</td><td>2</td><td>0</td><td>0</td><td>–</td><td>50.0</td></tr>
+<tr><td>Moss</td><td>1</td><td>0</td><td>1</td><td>1.00</td><td>100.0</td></tr>
+<tr><td>Echo</td><td>0</td><td>0</td><td>1</td><td>0.00</td><td>–</td></tr>
+<tr><td>Kite</td><td>0</td><td>0</td><td>1</td><td>0.00</td><td>–</td></tr>
+</tbody></table></div><p>Compare these rows with <a href="./#kills">the three death events</a>. Players are ordered by kills, then fewer deaths, then name.</p>
+</section>
+<section>
+<h2>Exact calculation rules</h2>
+<ul><li><strong>Kills</strong> · count a death event when the victim and attacker have valid player IDs, they are different players, and the weapon is not world. A same-player death or world death does not award a kill.</li>
+<li><strong>Deaths</strong> · add one for each listed death with a valid victim ID, including a suicide or world-caused death. A death can therefore count even when no kill is credited.</li>
+<li><strong>Assists</strong> · add one when the event has a valid assister who is different from both the credited killer and victim. The assist does not depend on the <code>assistedflash</code> field.</li>
+<li><strong>K/D</strong> · display kills divided by deaths to two decimal places when deaths are above zero. With zero deaths the ratio is undefined and displayed as a dash, even if the player has kills.</li>
+<li><strong>HS%</strong> · count credited kills whose <code>headshot</code> value is true, divide by credited kills, and show one decimal place. With zero credited kills it is undefined and displayed as a dash.</li></ul></section>
+<section>
+<h2>What the edge cases mean</h2>
+<p>Missing or zero player IDs cannot identify a scoreboard player. A missing attacker or victim prevents a kill from being credited. A missing victim also prevents a death from being counted. A team kill can count as a kill because the event data used here does not provide team membership for excluding it. The table is based on players found in the match data and may not list every person who joined.</p>
+</section>
+<section class="related"><h2>Related guides</h2><p><a href="cs2-demo-to-csv.html">CSV for Excel and Sheets</a> · <a href="cs2-demo-viewer-online.html">Online CS2 demo viewer</a></p><p><a href="./#guides">All CS2 guides</a></p></section>
+</main>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a><p id="privacy">With your permission, Yandex Metrica uses cookies and browser information across NextRound Dev to count visits, referral sources, parser actions, exports, CLI command copies and clicks to our repository. No recordings, search terms, demo contents, file names or player details are sent by the site. Uncheck the box to stop sharing. Python and CLI runs are private. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
+</body></html>

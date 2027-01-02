@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>demoparser2 vs NextRound Dev CS2 Demo Parser</title>
+<meta name="description" content="Compare LaihoE&#x27;s demoparser2 with the NextRound Dev parser: choose the upstream decoder for custom queries or packaged match exports.">
+<meta name="author" content="NextRound Dev">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/demoparser2-vs-nextround.html">
+<meta property="og:site_name" content="NextRound Dev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nextrounddev.github.io/nextround-cs2-parser/demoparser2-vs-nextround.html">
+<meta property="og:title" content="demoparser2 vs NextRound Dev CS2 Demo Parser">
+<meta property="og:description" content="Compare LaihoE&#x27;s demoparser2 with the NextRound Dev parser: choose the upstream decoder for custom queries or packaged match exports.">
+<meta property="og:image" content="https://raw.githubusercontent.com/NextRoundDev/nextround-cs2-parser/main/docs/dev-preview.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="metrics.js?v=2"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="NextRound Dev"><img src="nextround.png" alt="NextRound" width="1545" height="267"><span>DEV</span></a>
+<a href="./#guides">All guides</a>
+<a class="star" target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">GitHub ↗</a>
+</nav></header>
+<main class="guide">
+<section>
+<div class="eyebrow"><i></i> BUILD WITH THE PARSER</div>
+<h1>demoparser2 vs the NextRound Dev parser</h1>
+<p class="lead">NextRound Dev is a higher-level parser and export tool built on LaihoE&#x27;s demoparser2 decoder. Choose based on whether you need low-level event access or ready-to-use match files and a browser workflow.</p>
+<div class="actions"><a href="./" class="star primary">Open CS2 parser →</a><a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">View source ↗</a></div>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
+</section>
+<section>
+<h2>What each project does</h2>
+<p><a href="https://github.com/LaihoE/demoparser">LaihoE's demoparser2</a> provides the Rust decoder and Python bindings for reading CS2 demos and querying game events. NextRound Dev builds on those bindings to handle demo files and supported archives, align recorded events with completed rounds, and produce match JSON, CSV tables, and a scoreboard.</p>
+<p>The browser version also uses LaihoE's WebAssembly bindings. The decoder is upstream work. NextRound Dev adds its own parsing, round handling, export, and browser workflow.</p>
+</section>
+<section>
+<h2>Choose the tool for the task</h2>
+<ul>
+<li>Use demoparser2 directly when you need its lower-level event queries, want to control which fields and ticks to request, or are building your own data pipeline.</li>
+<li>Use NextRound Dev when you want packaged round-aligned match output, CSV and JSON exports, folder batch conversion, or a browser interface for supported demo files.</li>
+</ul>
+<p>For example, a researcher extracting a custom event field can start with the <a href="https://github.com/LaihoE/demoparser">upstream API</a>. Someone exporting standard round, kill, bomb, and grenade tables can start with the <a href="cs2-demo-parser-python.html">NextRound Python CLI</a>.</p>
+</section>
+<section>
+<h2>Export a match with NextRound Dev</h2>
+<p>Install the Python wheel and write the round-aligned match JSON plus CSV tables from a local compressed demo.</p>
+<div class="code"><pre><code>python -m pip install https://github.com/NextRoundDev/nextround-cs2-parser/releases/download/v0.2.0/nextround_cs2_parser-0.2.0-py3-none-any.whl
+nextround-cs2 match.dem.zst --json match.json --csv tables</code></pre></div>
+<p>For event extraction shaped around a custom analysis, see the <a href="https://github.com/LaihoE/demoparser">demoparser2 documentation and examples</a>.</p>
+</section>
+<section>
+<h2>Shared limits and practical trade-offs</h2>
+<p>Both routes depend on recorded demo data, so missing round markers or incomplete recordings can produce incomplete results. NextRound's packaged output applies its own match and round rules. Consult the <a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser/blob/main/README.md#handling-demos">input and limitation notes</a> before relying on an export. The browser has a 512 MiB unpacked-file limit and supports fewer input shapes than Python.</p>
+<p>There is no performance claim here: results depend on the demo and environment. Compare the tools with the same files and workload if parsing time or resource use matters.</p>
+</section>
+<section class="related"><h2>Related guides</h2><p><a href="cs2-demo-parser-python.html">Python API and CLI</a> · <a href="cs2-demo-parser-javascript.html">JavaScript and WebAssembly</a></p><p><a href="./#guides">All CS2 guides</a></p></section>
+</main>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a><p id="privacy">With your permission, Yandex Metrica uses cookies and browser information across NextRound Dev to count visits, referral sources, parser actions, exports, CLI command copies and clicks to our repository. No recordings, search terms, demo contents, file names or player details are sent by the site. Uncheck the box to stop sharing. Python and CLI runs are private. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
+</body></html>

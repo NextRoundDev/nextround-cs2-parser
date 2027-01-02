@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online CS2 Demo Viewer for Round Events and Tables</title>
+<meta name="description" content="View CS2 demo events in your browser, follow a fictional round from kills to defuse, and learn what the scoreboard and event tables show.">
+<meta name="author" content="NextRound Dev">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-viewer-online.html">
+<meta property="og:site_name" content="NextRound Dev">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nextrounddev.github.io/nextround-cs2-parser/cs2-demo-viewer-online.html">
+<meta property="og:title" content="Online CS2 Demo Viewer for Round Events and Tables">
+<meta property="og:description" content="View CS2 demo events in your browser, follow a fictional round from kills to defuse, and learn what the scoreboard and event tables show.">
+<meta property="og:image" content="https://raw.githubusercontent.com/NextRoundDev/nextround-cs2-parser/main/docs/dev-preview.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="metrics.js?v=2"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/" aria-label="NextRound Dev"><img src="nextround.png" alt="NextRound" width="1545" height="267"><span>DEV</span></a>
+<a href="./#guides">All guides</a>
+<a class="star" target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">GitHub ↗</a>
+</nav></header>
+<main class="guide">
+<section>
+<div class="eyebrow"><i></i> EXPLORE A MATCH</div>
+<h1>View CS2 demo events online</h1>
+<p class="lead">Explore a CS2 demo as a sequence of match events. Follow a fictional 2v2 from the opening kill to a bomb defuse, then try the same checks on your own match.</p>
+<div class="actions"><a href="./" class="star primary">Open CS2 parser →</a><a target="_blank" rel="noopener" href="https://github.com/NextRoundDev/nextround-cs2-parser">View source ↗</a></div>
+<label class="privacy" hidden><input id="metrics" type="checkbox"> Share usage counts with Yandex Metrica <a href="#privacy">Details</a></label>
+</section>
+<section>
+<h2>What an online demo viewer shows</h2>
+<p>A CS2 demo contains recorded game events. This viewer parses a demo in your browser and presents a scoreboard plus Rounds, Kills, Bomb, and Grenades tables. It does not render player movement as video or let you scrub a 3D replay. The published example is fictional and can be opened without choosing a file.</p>
+<p>Use the <a href="./#scoreboard">Scoreboard</a> for event-derived player totals, or open the <a href="./#rounds">Rounds</a> table to see each completed round, its winner, reason, and tick range.</p>
+</section>
+<section>
+<h2>Follow the example round in event order</h2>
+<ol><li>Open the <a href="./#kills">Kills</a> table. Round 1 records Moss killing Kite at tick 2800, then Finch killing Moss at 3300, and Finch killing Echo at 4576. The headshot field is true for the first and third deaths.</li>
+<li>Open <a href="./#bombs">Bomb</a>. Echo plants at tick 3648 on site code 0. Finch defuses at tick 5184 on the same code.</li>
+<li>Return to <a href="./#rounds">Rounds</a>. The recorded result is CT, reason bomb_defused, from start tick 1024 through end tick 5184. The defuse and the round end share a tick.</li></ol></section>
+<section>
+<h2>Read event rows carefully</h2>
+<p>Ticks order events within the recording. They are not timestamps in seconds. The Bomb table shows the event name, player, and numeric site value. This example does not define a translation from site code 0 to a named A or B site. The Grenades table includes selected grenade events and their coordinates.</p>
+<p>Tables show up to the first 200 rows at once. CSV downloads the selected table, while JSON contains the full parsed match. A dash in a ratio column means that ratio is undefined.</p>
+</section>
+<section class="related"><h2>Related guides</h2><p><a href="faceit-demo-analyzer.html">FACEIT demo analyzer</a> · <a href="cs2-demo-scoreboard.html">Scoreboard, K/D and HS%</a></p><p><a href="./#guides">All CS2 guides</a></p></section>
+</main>
+<footer><div><a href="https://github.com/NextRoundDev"><b>NextRound Dev</b></a> · Open-source tools from the <a href="https://nextroundai.ru/">NextRound</a> team</div>Built on <a href="https://github.com/LaihoE/demoparser">demoparser2 by LaihoE and contributors</a> · <a href="vendor/demoparser-LICENSE.txt">MIT license</a> · <a href="vendor/fzstd-LICENSE.txt">fzstd license</a><p id="privacy">With your permission, Yandex Metrica uses cookies and browser information across NextRound Dev to count visits, referral sources, parser actions, exports, CLI command copies and clicks to our repository. No recordings, search terms, demo contents, file names or player details are sent by the site. Uncheck the box to stop sharing. Python and CLI runs are private. <a href="https://yandex.com/legal/confidential/" rel="noreferrer">Yandex privacy policy</a></p></footer>
+</body></html>
